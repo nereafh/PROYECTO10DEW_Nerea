@@ -1,0 +1,9 @@
+/* Inputs correctos e incorrectos */
+.correcto { border: 2px solid green !important; }
+.incorrecto { border: 2px solid red !important; }
+
+/* Tarjetas hover */
+.card:hover { transform: scale(1.02); transition: transform 0.2s; }
+
+/* Cursor puntero en lista de usuarios y libros */
+.usuario-item, .libro-item { cursor: pointer; }

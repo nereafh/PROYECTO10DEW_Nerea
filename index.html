@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biblioteca Virtual</title>
+
+<!-- Bootstrap CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+
+<!-- Estilos propios -->
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Biblioteca Virtual</h1>
+
+    <!-- Registrar usuario -->
+    <div class="card p-3 mb-4">
+        <h2>Registrar Usuario</h2>
+        <form id="formUsuario">
+            <div class="mb-3">
+                <label class="form-label">Nombre:</label>
+                <input type="text" id="inputNombre" class="form-control">
+                <p id="errorNombre" class="text-danger small"></p>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email:</label>
+                <input type="text" id="inputEmail" class="form-control">
+                <p id="errorEmail" class="text-danger small"></p>
+            </div>
+            <button type="submit" class="btn btn-primary">Registrar Usuario</button>
+        </form>
+    </div>
+
+    <!-- Lista de usuarios -->
+    <div class="card p-3 mb-4">
+        <h2>Usuarios</h2>
+        <div id="listaUsuarios"></div>
+    </div>
+
+    <!-- Biblioteca del usuario seleccionado -->
+    <div class="card p-3 mb-4" id="seccionLibros" style="display:none;">
+        <h2>Biblioteca de <span id="usuarioActivo"></span></h2>
+        <div class="mb-3">
+            <input type="text" id="inputTitulo" class="form-control" placeholder="Título del libro">
+            <input type="text" id="inputAutor" class="form-control mt-2" placeholder="Autor">
+            <button id="btnAgregarLibro" class="btn btn-success mt-2">Agregar Libro</button>
+        </div>
+        <ul id="listaLibros" class="list-group"></ul>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
