@@ -1,6 +1,15 @@
-// ==============================
+
+//localStorage.clear();
+
+/*
+function mostrarResultado(texto){
+    document.getElementById("resultado").innerHTML = texto;
+}
+
+mostrarResultado("Texto a mostrar");
+*/
+
 // VARIABLES Y SELECTORES
-// ==============================
 let usuarios = []; // Array de usuarios
 let usuarioSeleccionado = null;
 
@@ -25,18 +34,14 @@ const inputAutor = document.querySelector("#inputAutor");
 const btnAgregarLibro = document.querySelector("#btnAgregarLibro");
 const listaLibrosUL = document.querySelector("#listaLibros");
 
-// ==============================
 // CONSTRUCTOR DE USUARIO
-// ==============================
 function Usuario(nombre, email) {
     this.nombre = nombre;
     this.email = email;
     this.libros = []; // Array de libros
 }
 
-// ==============================
 // VALIDAR CAMPOS
-// ==============================
 function validarCampo(input, patron, errorElemento, mensaje) {
     if(patron.test(input.value)) {
         input.classList.add("correcto");
@@ -51,9 +56,7 @@ function validarCampo(input, patron, errorElemento, mensaje) {
     }
 }
 
-// ==============================
 // REGISTRAR USUARIO
-// ==============================
 formUsuario.addEventListener("submit", function(e){
     e.preventDefault();
 
@@ -70,9 +73,7 @@ formUsuario.addEventListener("submit", function(e){
     mostrarUsuarios();
 });
 
-// ==============================
 // MOSTRAR USUARIOS
-// ==============================
 function mostrarUsuarios(){
     listaUsuariosDIV.innerHTML = "";
     usuarios.forEach((user, index)=>{
@@ -84,9 +85,7 @@ function mostrarUsuarios(){
     });
 }
 
-// ==============================
 // SELECCIONAR USUARIO
-// ==============================
 function seleccionarUsuario(index){
     usuarioSeleccionado = usuarios[index];
     usuarioActivoSPAN.textContent = usuarioSeleccionado.nombre;
@@ -95,9 +94,7 @@ function seleccionarUsuario(index){
     mostrarLibros();
 }
 
-// ==============================
 // AGREGAR LIBRO
-// ==============================
 btnAgregarLibro.addEventListener("click", ()=>{
     if(!usuarioSeleccionado) return;
 
@@ -112,9 +109,7 @@ btnAgregarLibro.addEventListener("click", ()=>{
     mostrarLibros();
 });
 
-// ==============================
 // MOSTRAR LIBROS
-// ==============================
 function mostrarLibros(){
     listaLibrosUL.innerHTML="";
     usuarioSeleccionado.libros.forEach((libro, index)=>{
@@ -130,9 +125,7 @@ function mostrarLibros(){
     });
 }
 
-// ==============================
 // CARGAR DATOS AL INICIAR
-// ==============================
 window.addEventListener("load", ()=>{
     const datos = localStorage.getItem("usuarios");
     if(datos) usuarios = JSON.parse(datos);
